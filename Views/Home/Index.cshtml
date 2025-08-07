@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    var student = ViewBag.Student as PRELIM_A2_BSIT31A1_JohnAndrei_Guillena.Models.Student;
+    var students = ViewBag.Students as List<PRELIM_A2_BSIT31A1_JohnAndrei_Guillena.Models.Student>;
+}
+
+<h2>Part I – C# Fundamentals Refresher</h2>
+
+<p><strong>Name:</strong> @ViewBag.StudentName</p>
+<p><strong>Score:</strong> @ViewBag.Score</p>
+<p><strong>Passed:</strong> @ViewBag.IsPassed</p>
+<p><strong>Exam Date:</strong> @ViewBag.ExamDate</p>
+<p><strong>Tuition Fee:</strong> ₱@ViewBag.TuitionFee</p>
+<p><strong>Net Fee after Discount:</strong> ₱@ViewBag.NetFee</p>
+<p><strong>Grade:</strong> @ViewBag.Grade</p>
+<p><strong>Message:</strong> @ViewBag.Message</p>
+
+<p><strong>Courses:</strong> @ViewBag.AllCourses</p>
+<p><strong>Number of Courses:</strong> @ViewBag.CourseCount</p>
+
+<h2>Part II – Object and List</h2>
+
+<p><strong>Student:</strong> @student?.Name, @student?.Age years old, Course: @student?.Course</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in students)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.Age</td>
+                <td>@s.Course</td>
+            </tr>
+        }
+    </tbody>
+</table>
